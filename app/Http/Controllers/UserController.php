@@ -32,28 +32,21 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
-            'birthday' => 'nullable|date',
-            'gender' => 'nullable|string|max:50',
-            'email' => 'required|email|unique:users,email',
-            'phone' => 'nullable|string|max:50',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
+                'name'     => 'required|string|max:100',
+                'email'    => 'required|email|unique:users,email',
+                'password' => 'required|min:8|confirmed',
+            ]);
 
-        $data = [
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'birthday' => $request->birthday,
-            'gender' => $request->gender,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'name' => $request->first_name . ' ' . $request->last_name,
-            'password' => Hash::make($request->password),
-        ];
-        User::create($data);
-        return redirect()->route('user.index')
-        ->with('success', 'Penambahan data berhasil!');
+
+            $data['name'] = $request->name;
+            $data['email'] = $request->email;
+            $data['password'] = Hash::make($request->password);
+
+
+            User::create($data);
+
+
+            return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
     }
 
     /**
@@ -78,32 +71,24 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-    $user_id = $id;
-    $user = User::findOrFail($user_id);
+        $request->validate([
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|unique:users,email,' . $id,
+            'password' => 'nullable|min:6',
+        ]);
 
-    $user->first_name = $request->first_name;
-    $user->last_name = $request->last_name;
-    $user->birthday = $request->birthday;
-    $user->gender = $request->gender;
-    $user->email = $request->email;
-    $user->phone = $request->phone;
+        $user = User::findOrFail($id);
+        $user->name  = $request->name;
+        $user->email = $request->email;
 
-    $user->save();
-    return redirect()->route('user.index')->with('success','Perubahan Data Berhasil!');
+        // Update password hanya jika kolom password diisi
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
 
-    $request->validate([
-        'first_name' => 'required|string|max:100',
-        'last_name' => 'required|string|max:100',
-        'birthday' => 'nullable|date',
-        'gender' => 'nullable|string|max:50',
-        'email' => [
-            'required',
-            'email',
-            Rule::unique('users', 'email')->ignore($id),
-        ],
-        'phone' => 'nullable|string|max:50',
-        'password' => 'nullable|string|min:8|confirmed',
-    ]);
+        $user->save();
+
+        return redirect()->route('user.index')->with('success', 'Perubahan Data Berhasil!');
     }
 
     /**

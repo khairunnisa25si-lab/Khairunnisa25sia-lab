@@ -39,24 +39,20 @@
                             <table id="table-user" class="table table-centered table-nowrap mb-0 rounded">
                                 <thead class="thead-light">
                                     <tr>
-                                        <th class="border-0">First Name</th>
-                                        <th class="border-0">Last Name</th>
-                                        <th class="border-0">Birthday</th>
-                                        <th class="border-0">Gender</th>
+                                        <th class="border-0">Name</th>
                                         <th class="border-0">Email</th>
-                                        <th class="border-0">Phone</th>
+                                        <th class="border-0">Password</th>
+                                        <th class="border-0">Confirm Password</th>
                                         <th class="border-0 rounded-end">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($dataUser as $item)
                                         <tr>
-                                            <td>{{ $item->first_name }}</td>
-                                            <td>{{ $item->last_name }}</td>
-                                            <td>{{ $item->birthday }}</td>
-                                            <td>{{ $item->gender }}</td>
+                                            <td>{{ $item->name }}</td>
                                             <td>{{ $item->email }}</td>
-                                            <td>{{ $item->phone }}</td>
+                                            <td>{{ $item->password }}</td>
+                                            <td>{{ $item->confirmpassword }}</td>
                                             <td>
                                                 <a href="{{ route('user.edit', ['user' => $item->id]) }}" class="btn btn-info btn-sm">
                                                     <svg  class="icon icon-xs me-2" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

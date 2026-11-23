@@ -12,8 +12,6 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable([
     'name',
-    'first_name',
-    'last_name',
     'birthday',
     'gender',
     'email',

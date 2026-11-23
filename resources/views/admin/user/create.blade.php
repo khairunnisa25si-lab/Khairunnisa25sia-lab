@@ -1,23 +1,7 @@
 @extends('layouts.admin.app')
 
+
 @section('content')
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
-@if (session('success'))
-    <div class="alert alert-success">
-        {{ session('success') }}
-    </div>
-@endif
-
-{{-- start main content --}}
         <div class="py-4">
             <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
                 <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -35,120 +19,80 @@
             <div class="d-flex justify-content-between w-100 flex-wrap">
                 <div class="mb-3 mb-lg-0">
                     <h1 class="h4">Tambah User</h1>
-                    <p class="mb-0">Form untuk menambahkan data user baru.</p>
+                    <p class="mb-0">Form untuk menambahkan data User baru.</p>
                 </div>
                 <div>
-                    <a href="{{route('user.index')}}" class="btn btn-primary"><i class="far fa-question-circle me-1"></i> Kembali</a>
+                    <a href="{{route('user.index') }}" class="btn btn-primary"><i class="far fa-question-circle me-1"></i> Kembali</a>
                 </div>
             </div>
         </div>
+
 
         <div class="row">
             <div class="col-12 mb-4">
                 <div class="card border-0 shadow components-section">
                     <div class="card-body">
-                        <form action="{{route('user.store')}}" method="POST">
+                        @if (session('success'))
+                            <div class="alert alert-success">{{ session('success') }}</div>
+                                @endif
+
+
+                                 @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul class="mb-0">
+                                            @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+                        <form action="{{route('user.store') }}" method="POST">
                             @csrf
                             <div class="row mb-4">
                                 <div class="col-lg-4 col-sm-6">
-                                    <!-- First Name -->
+                                    <!--Name -->
                                     <div class="mb-3">
-                                        <label for="first_name" class="form-label">First name</label>
-                                        <input type="text" id="first_name"
-                                                class="form-control"
-                                                name="first_name"
-                                                value="{{ old('first_name') }}"
-                                                required>
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control">
                                     </div>
 
-                                    <!-- Last Name -->
-                                    <div class="mb-3">
-                                        <label for="last_name" class="form-label">Last name</label>
-                                        <input type="text" id="last_name"
-                                                class="form-control"
-                                                name="last_name"
-                                                value="{{ old('last_name') }}"
-                                                required>
-                                    </div>
-                                </div>
 
-                                <div class="col-lg-4 col-sm-6">
-                                    <!-- Birthday -->
-                                    <div class="mb-3">
-                                        <label for="birthday" class="form-label">Birthday</label>
-                                        <input type="date" id="birtday"
-                                            class="form-control"
-                                            name="birthday"
-                                            value="{{ old('birthday') }}"
-                                            required>
-                                    </div>
-
-                                    <!-- Gender -->
-                                    <div class="mb-3">
-                                        <label for="gender" class="form-label">Gender</label>
-                                        <select id="gender" name="gender" class="form-select">
-                                            <option value="">-- Pilih --</option>
-                                            <option value="Male"{{ old('gender') == 'Male' ? 'selected' : '' }}>Male</option>
-                                            <option value="Female"{{ old('gender') == 'Female' ? 'selected' : '' }}>Female</option>
-                                            <option value="Other"{{ old('gender') == 'Other' ? 'selected' : '' }}>Other</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-4 col-sm-12">
                                     <!-- Email -->
                                     <div class="mb-3">
-                                        <label for="email" class="form-label" >Email</label>
-                                        <input type="text" id="email"
-                                                class="form-control"
-                                                name="email"
-                                                value="{{ old('email') }}"
-                                                required>
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control">
                                     </div>
+                                </div>
 
-                                    <!-- Phone -->
-                                    <div class="mb-3">
-                                        <label for="phone" class="form-label" >Phone</label>
-                                        <input type="text" id="phone"
-                                                class="form-control"
-                                                name="phone"
-                                                value="{{ old('phone') }}"
-                                                required>
-                                    </div>
 
+                                <div class="col-lg-4 col-sm-6">
                                     <!-- Password -->
-                                    <div class="mb-3">
-                                        <label for="password" class="form-label">Password</label>
-                                        <input type="password"
-                                            id="password"
-                                            name="password"
-                                            class="form-control"
-                                            required>
-                                    </div>
+                                        <div class="mb-3">
+                                            <label for="password" class="form-label">Password</label>
+                                            <input type="password" id="password" name="password" class="form-control">
+                                        </div>
 
-                                    <div class="mb-3">
-                                        <label for="password_confirmation" class="form-label">
-                                            Confirm Password
-                                        </label>
-                                        <input type="password"
-                                            id="password_confirmation"
-                                            name="password_confirmation"
-                                            class="form-control"
-                                            required>
-                                    </div>
 
-                                    <!-- Buttons -->
+                                    <!-- Confirm password -->
+                                    <div class="mb-3">
+                                        <div class="mb-3">
+                                        <label for="password_confirmation" class="form-label">Confirm Password</label>
+                                        <input type="password" id="password_confirmation" name="password_confirmation" class="form-control">
+                                    </div>
+                                </div>
+                                <!-- Buttons -->
                                     <div class="">
                                         <button type="submit" class="btn btn-primary">Simpan</button>
-                                        <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
+                                        <a href="{{ route('pelanggan.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>
                                     </div>
                                 </div>
                             </div>
                         </form>
                     </div>
 
+
                 </div>
             </div>
         </div>
-        {{-- end main content --}}
+        {{-- End main content --}}
 @endsection
