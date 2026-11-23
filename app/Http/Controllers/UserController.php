@@ -35,13 +35,17 @@ class UserController extends Controller
                 'name'     => 'required|string|max:100',
                 'email'    => 'required|email|unique:users,email',
                 'password' => 'required|min:8|confirmed',
+                'role' => 'required|in:Super Admin,Pelanggan,Mitra',
             ]);
 
 
             $data['name'] = $request->name;
             $data['email'] = $request->email;
             $data['password'] = Hash::make($request->password);
-
+            $data['name']     = $request->name;
+            $data['email']    = $request->email;
+            $data['password'] = Hash::make($request->password);
+            $data['role']     = $request->role;
 
             User::create($data);
 
@@ -75,10 +79,13 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email,' . $id,
             'password' => 'nullable|min:6',
+            'role' => 'required|in:Super Admin,Pelanggan,Mitra'
+
         ]);
 
         $user = User::findOrFail($id);
         $user->name  = $request->name;
+        $user->email = $request->email;
         $user->email = $request->email;
 
         // Update password hanya jika kolom password diisi

@@ -42,6 +42,7 @@
                                         <th class="border-0">Name</th>
                                         <th class="border-0">Email</th>
                                         <th class="border-0">Password</th>
+                                        <th class="border-0">Role</th>
                                         <th class="border-0">Confirm Password</th>
                                         <th class="border-0 rounded-end">Action</th>
                                     </tr>
@@ -52,6 +53,7 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->email }}</td>
                                             <td>{{ $item->password }}</td>
+                                            <td>{{ $item->role }}</td>
                                             <td>{{ $item->confirmpassword }}</td>
                                             <td>
                                                 <a href="{{ route('user.edit', ['user' => $item->id]) }}" class="btn btn-info btn-sm">
