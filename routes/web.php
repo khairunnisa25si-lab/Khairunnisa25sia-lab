@@ -96,3 +96,11 @@ Route::middleware(['checkislogin'])->group(function () {
     });
 });
 });
+
+Route::get('/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get('/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');
